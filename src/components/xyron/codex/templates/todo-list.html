@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>To-do List</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, sans-serif; background: #0f172a; color: #e2e8f0; min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+  .card { width: min(480px, 100%); background: #1e293b; border-radius: 16px; padding: 24px; box-shadow: 0 20px 40px rgba(0,0,0,.35); }
+  h1 { margin: 0 0 16px; font-size: 22px; }
+  form { display: flex; gap: 8px; }
+  input[type=text] { flex: 1; padding: 10px 12px; border-radius: 10px; border: 1px solid #334155; background: #0f172a; color: inherit; font: inherit; }
+  button { padding: 10px 14px; border-radius: 10px; border: 0; background: #6366f1; color: #fff; font: inherit; cursor: pointer; }
+  button:hover { background: #4f46e5; }
+  .filters { display: flex; gap: 6px; margin: 16px 0; }
+  .filters button { background: #334155; font-size: 13px; }
+  .filters button.on { background: #6366f1; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid #334155; }
+  li span { flex: 1; word-break: break-word; }
+  li.done span { text-decoration: line-through; color: #64748b; }
+  .del { background: transparent; color: #f87171; padding: 4px 8px; }
+  .del:hover { background: rgba(248,113,113,.12); }
+  .meta { margin-top: 14px; font-size: 13px; color: #94a3b8; display: flex; justify-content: space-between; }
+  .empty { color: #64748b; text-align: center; padding: 24px 0; }
+</style>
+</head>
+<body>
+<main class="card">
+  <h1>My tasks</h1>
+  <form id="add">
+    <input id="text" type="text" placeholder="What needs doing?" autocomplete="off" required />
+    <button type="submit">Add</button>
+  </form>
+  <div class="filters">
+    <button data-f="all" class="on">All</button>
+    <button data-f="open">Open</button>
+    <button data-f="done">Done</button>
+  </div>
+  <ul id="list"></ul>
+  <div class="meta"><span id="count"></span><button id="clear" class="del">Clear done</button></div>
+</main>
+<script>
+  const tasks = [];
+  let filter = "all";
+  const list = document.getElementById("list");
+  const countEl = document.getElementById("count");
+
+  function render() {
+    const shown = tasks.filter(t => filter === "all" || (filter === "done") === t.done);
+    list.innerHTML = "";
+    if (!shown.length) list.innerHTML = '<li class="empty">Nothing here yet.</li>';
+    shown.forEach(t => {
+      const li = document.createElement("li");
+      if (t.done) li.className = "done";
+      const box = document.createElement("input");
+      box.type = "checkbox"; box.checked = t.done;
+      box.onchange = () => { t.done = box.checked; render(); };
+      const label = document.createElement("span");
+      label.textContent = t.text;
+      const del = document.createElement("button");
+      del.className = "del"; del.textContent = "✕";
+      del.onclick = () => { tasks.splice(tasks.indexOf(t), 1); render(); };
+      li.append(box, label, del);
+      list.appendChild(li);
+    });
+    const open = tasks.filter(t => !t.done).length;
+    countEl.textContent = `${open} open · ${tasks.length - open} done`;
+  }
+
+  document.getElementById("add").addEventListener("submit", e => {
+    e.preventDefault();
+    const input = document.getElementById("text");
+    const text = input.value.trim();
+    if (!text) return;
+    tasks.push({ text, done: false });
+    input.value = "";
+    render();
+  });
+  document.querySelectorAll(".filters button").forEach(b => b.onclick = () => {
+    filter = b.dataset.f;
+    document.querySelectorAll(".filters button").forEach(x => x.classList.toggle("on", x === b));
+    render();
+  });
+  document.getElementById("clear").onclick = () => {
+    for (let i = tasks.length - 1; i >= 0; i--) if (tasks[i].done) tasks.splice(i, 1);
+    render();
+  };
+  render();
+</script>
+</body>
+</html>

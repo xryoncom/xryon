@@ -1,0 +1,10 @@
+{
+  "appId": "ai.xryon.app",
+  "appName": "Xryon AI",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "url": "https://xryon.myng.net",
+    "cleartext": false
+  }
+}

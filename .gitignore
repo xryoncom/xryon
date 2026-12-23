@@ -1,0 +1,19 @@
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+build/
+
+# local runtime data (accounts, chats, sessions) must never be committed
+data/xyron.json
+data/*.json
+.DS_Store
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+build/
+.gradle/
+local.properties

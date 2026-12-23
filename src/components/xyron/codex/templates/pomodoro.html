@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pomodoro Timer</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: system-ui, sans-serif; background: radial-gradient(circle at top, #312e81, #0f172a 70%); color: #f8fafc; }
+  .box { text-align: center; padding: 24px; }
+  .modes { display: inline-flex; gap: 6px; background: rgba(255,255,255,.08); padding: 6px; border-radius: 999px; margin-bottom: 28px; }
+  .modes button { background: none; color: #cbd5e1; border: 0; padding: 8px 14px; border-radius: 999px; cursor: pointer; font: inherit; }
+  .modes button.on { background: #f8fafc; color: #0f172a; }
+  .time { font-size: clamp(64px, 18vw, 120px); font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -2px; }
+  .row { display: flex; gap: 12px; justify-content: center; margin-top: 24px; }
+  .row button { border: 0; border-radius: 14px; padding: 14px 28px; font: inherit; font-weight: 600; cursor: pointer; background: #f8fafc; color: #0f172a; }
+  .row button.ghost { background: rgba(255,255,255,.12); color: #f8fafc; }
+  .count { margin-top: 20px; color: #94a3b8; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="modes" id="modes">
+    <button data-m="focus" class="on">Focus</button>
+    <button data-m="short">Short break</button>
+    <button data-m="long">Long break</button>
+  </div>
+  <div class="time" id="time">25:00</div>
+  <div class="row">
+    <button id="start">Start</button>
+    <button id="reset" class="ghost">Reset</button>
+  </div>
+  <p class="count" id="count">Sessions completed: 0</p>
+</div>
+<script>
+  const MODES = { focus: 25 * 60, short: 5 * 60, long: 15 * 60 };
+  let mode = "focus", left = MODES.focus, timer = null, done = 0;
+  const timeEl = document.getElementById("time"), startBtn = document.getElementById("start");
+
+  function show() {
+    const m = String(Math.floor(left / 60)).padStart(2, "0");
+    const s = String(left % 60).padStart(2, "0");
+    timeEl.textContent = `${m}:${s}`;
+    document.title = `${m}:${s} · Pomodoro`;
+  }
+  function stop() { clearInterval(timer); timer = null; startBtn.textContent = "Start"; }
+  function setMode(m) { stop(); mode = m; left = MODES[m]; show(); document.querySelectorAll("#modes button").forEach(b => b.classList.toggle("on", b.dataset.m === m)); }
+
+  startBtn.onclick = () => {
+    if (timer) return stop();
+    startBtn.textContent = "Pause";
+    timer = setInterval(() => {
+      left--;
+      if (left <= 0) {
+        stop();
+        if (mode === "focus") { done++; document.getElementById("count").textContent = `Sessions completed: ${done}`; }
+        console.log(mode === "focus" ? "Focus session done. Take a break!" : "Break is over. Back to work!");
+        setMode(mode === "focus" ? "short" : "focus");
+      }
+      show();
+    }, 1000);
+  };
+  document.getElementById("reset").onclick = () => { setMode(mode); };
+  document.querySelectorAll("#modes button").forEach(b => b.onclick = () => setMode(b.dataset.m));
+  show();
+</script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tic-Tac-Toe</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: linear-gradient(160deg, #1e1b4b, #0f172a); font-family: system-ui, sans-serif; color: #f8fafc; }
+  .wrap { text-align: center; padding: 20px; }
+  .status { font-size: 18px; margin-bottom: 16px; min-height: 26px; }
+  .board { display: grid; grid-template-columns: repeat(3, 96px); gap: 10px; justify-content: center; }
+  .cell { height: 96px; border-radius: 16px; border: 0; background: rgba(255,255,255,.08); color: #fff; font-size: 44px; font-weight: 700; cursor: pointer; transition: background .15s; }
+  .cell:hover:not(:disabled) { background: rgba(255,255,255,.16); }
+  .cell.x { color: #38bdf8; } .cell.o { color: #f472b6; }
+  .cell.win { background: rgba(250,204,21,.25); }
+  .row { display: flex; gap: 10px; justify-content: center; margin-top: 18px; }
+  .row button { border: 0; border-radius: 12px; padding: 10px 16px; font: inherit; cursor: pointer; background: #f8fafc; color: #0f172a; font-weight: 600; }
+  .row button.ghost { background: rgba(255,255,255,.12); color: #f8fafc; }
+  .score { margin-top: 14px; color: #94a3b8; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="status" id="status"></div>
+  <div class="board" id="board"></div>
+  <div class="row">
+    <button id="reset">New round</button>
+    <button id="mode" class="ghost">vs Computer</button>
+  </div>
+  <div class="score" id="score"></div>
+</div>
+<script>
+  const LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  let cells, turn, over, vsCpu = true, score = { X: 0, O: 0, draw: 0 };
+  const board = document.getElementById("board"), statusEl = document.getElementById("status");
+
+  function winner(c) {
+    for (const [a, b, d] of LINES) if (c[a] && c[a] === c[b] && c[a] === c[d]) return [c[a], [a, b, d]];
+    return c.every(Boolean) ? ["draw", []] : null;
+  }
+  function render(winLine = []) {
+    board.innerHTML = "";
+    cells.forEach((v, i) => {
+      const b = document.createElement("button");
+      b.className = `cell ${v ? v.toLowerCase() : ""} ${winLine.includes(i) ? "win" : ""}`;
+      b.textContent = v || "";
+      b.disabled = !!v || over;
+      b.onclick = () => { if (vsCpu && turn === "O") return; play(i); };
+      board.appendChild(b);
+    });
+    document.getElementById("score").textContent = `You ${score.X} · Computer/Player 2 ${score.O} · Draws ${score.draw}`;
+  }
+  function play(i) {
+    if (over || cells[i]) return;
+    cells[i] = turn;
+    finish();
+    if (!over) { turn = turn === "X" ? "O" : "X"; statusEl.textContent = `${turn}'s turn`; render(); if (vsCpu && turn === "O") setTimeout(cpu, 300); }
+  }
+  function cpu() {
+    if (over) return;
+    const empty = cells.map((v, i) => v ? -1 : i).filter(i => i >= 0);
+    // Win if possible, block if needed, else random.
+    const pick = (p) => { for (const i of empty) { const t = [...cells]; t[i] = p; if (winner(t)?.[0] === p) return i; } return null; };
+    const i = pick("O") ?? pick("X") ?? empty[Math.floor(Math.random() * empty.length)];
+    play(i);
+  }
+  function finish() {
+    const w = winner(cells);
+    if (!w) return;
+    over = true;
+    const [who, line] = w;
+    if (who === "draw") { score.draw++; statusEl.textContent = "It's a draw!"; render(); }
+    else { score[who]++; statusEl.textContent = `${who} wins!`; render(line); }
+  }
+  function newRound() {
+    cells = Array(9).fill(null); over = false; turn = "X";
+    statusEl.textContent = "X's turn"; render();
+  }
+  document.getElementById("reset").onclick = newRound;
+  document.getElementById("mode").onclick = e => {
+    vsCpu = !vsCpu; e.target.textContent = vsCpu ? "vs Computer" : "2 players";
+    score = { X: 0, O: 0, draw: 0 }; newRound();
+  };
+  newRound();
+</script>
+</body>
+</html>

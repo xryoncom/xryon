@@ -1,0 +1,62 @@
+/* Glass UI. Applies only while <html data-glass="on"> (the default). Strength comes from
+   data-glass-intensity; the look on phones comes from data-platform (set in lib/glass.js).
+   Desktop uses the base look. iPhone uses "pure glass": clearer, brighter edges and a light sheen.
+   Android uses "frosted": softer blur (lighter on the phone) and a more solid tint. */
+html {
+  --glass-blur: 18px;
+  --glass-surface: rgba(38, 38, 38, 0.55);
+  --glass-edge: rgba(255, 255, 255, 0.12);
+  --glass-highlight: rgba(255, 255, 255, 0.1);
+  --glass-sat: 170%;
+  --glass-sheen: none;
+}
+html[data-glass="on"][data-glass-intensity="subtle"] {
+  --glass-blur: 10px;
+  --glass-surface: rgba(38, 38, 38, 0.72);
+}
+html[data-glass="on"][data-glass-intensity="strong"] {
+  --glass-blur: 28px;
+  --glass-surface: rgba(38, 38, 38, 0.38);
+}
+
+/* iPhone / iPad: pure glass */
+html[data-glass="on"][data-platform="ios"] {
+  --glass-edge: rgba(255, 255, 255, 0.3);
+  --glass-highlight: rgba(255, 255, 255, 0.38);
+  --glass-sat: 190%;
+  --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.03) 55%, rgba(255, 255, 255, 0.07) 100%);
+}
+html[data-glass="on"][data-platform="ios"][data-glass-intensity="medium"] {
+  --glass-blur: 26px;
+}
+
+/* Android: liquid glass, matched to the iPhone look. Same clear, bright-edged pane,
+   with the blur and tint tuned so low-end phones stay smooth. */
+html[data-glass="on"][data-platform="android"] {
+  --glass-blur: 22px;
+  --glass-surface: rgba(40, 40, 46, 0.42);
+  --glass-edge: rgba(255, 255, 255, 0.24);
+  --glass-highlight: rgba(255, 255, 255, 0.3);
+  --glass-sat: 185%;
+  --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 50%, rgba(255, 255, 255, 0.07) 100%);
+}
+html[data-glass="on"][data-platform="android"][data-glass-intensity="subtle"] {
+  --glass-blur: 14px;
+  --glass-surface: rgba(40, 40, 46, 0.6);
+}
+html[data-glass="on"][data-platform="android"][data-glass-intensity="strong"] {
+  --glass-blur: 30px;
+  --glass-surface: rgba(40, 40, 46, 0.3);
+}
+
+html[data-glass="on"] .glass-surface,
+html[data-glass="on"] .xyron-composer,
+html[data-glass="on"] aside,
+html[data-glass="on"] [role="dialog"]:not([aria-label="Sandbox"]) {
+  background: var(--glass-surface) !important;
+  background-image: var(--glass-sheen) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  border-color: var(--glass-edge) !important;
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.28), inset 0 1px 0 var(--glass-highlight) !important;
+}
