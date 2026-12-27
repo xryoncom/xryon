@@ -1,0 +1,70 @@
+/* Laptop/desktop-only refresh. Everything is scoped to min-width 768px,
+   so phones keep their current look. Original palette and styling;
+   no copied branding, logos or exact colors. */
+@media (min-width: 768px) {
+  :root {
+    --xy-bg: #1f1e1d;
+    --xy-surface: #262624;
+    --xy-raised: #30302e;
+    --xy-border: rgba(255, 255, 255, 0.08);
+    --xy-text: #ececea;
+    --xy-muted: #9c9a94;
+    --xy-accent: #d97757;
+  }
+
+  body {
+    background: var(--xy-bg);
+    color: var(--xy-text);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Sidebar: calmer surface, softer dividers, rounded hover rows */
+  aside,
+  [data-sidebar] {
+    background: var(--xy-surface) !important;
+    border-right: 1px solid var(--xy-border) !important;
+  }
+  aside a,
+  aside button {
+    border-radius: 10px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  aside a:hover,
+  aside button:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+  }
+
+  /* Composer: rounded, roomier, gentle focus ring instead of a hard border */
+  .xyron-composer {
+    background: var(--xy-raised) !important;
+    border: 1px solid var(--xy-border) !important;
+    border-radius: 22px !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25) !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .xyron-composer:focus-within {
+    border-color: rgba(217, 119, 87, 0.45) !important;
+    box-shadow: 0 0 0 3px rgba(217, 119, 87, 0.12), 0 10px 30px rgba(0, 0, 0, 0.25) !important;
+  }
+
+  /* Chat column: comfortable reading width and line height */
+  .xyron-empty {
+    max-width: 720px;
+  }
+  .xyron-empty button {
+    background: var(--xy-surface);
+    border: 1px solid var(--xy-border) !important;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    padding: 0.5rem 1rem;
+  }
+  .xyron-empty button:hover {
+    border-color: rgba(217, 119, 87, 0.4) !important;
+  }
+
+  /* Smooth scrolling and subtle thin scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #3a3936 transparent;
+  }
+}

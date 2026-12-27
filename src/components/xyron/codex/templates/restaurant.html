@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bistro Menu</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Georgia, "Times New Roman", serif; background: #faf7f2; color: #292524; }
+  header { text-align: center; padding: 64px 20px 36px; background: #2c1e16; color: #f5ebe0; }
+  header h1 { margin: 0; font-size: clamp(36px, 7vw, 56px); letter-spacing: 1px; }
+  header p { margin: 10px 0 0; font-family: system-ui, sans-serif; font-size: 14px; color: #d6c4b0; letter-spacing: 2px; text-transform: uppercase; }
+  nav { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; padding: 18px; position: sticky; top: 0; background: #faf7f2ee; backdrop-filter: blur(8px); border-bottom: 1px solid #e7e0d5; z-index: 1; }
+  nav a { font-family: system-ui, sans-serif; font-size: 13px; color: #5b4636; text-decoration: none; padding: 6px 12px; border-radius: 999px; }
+  nav a:hover { background: #efe6d8; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 60px; }
+  section { margin-bottom: 44px; }
+  h2 { font-size: 28px; margin: 0 0 14px; color: #7c2d12; border-bottom: 1px solid #e7e0d5; padding-bottom: 8px; }
+  .item { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px dotted #d6c9b5; }
+  .item h3 { margin: 0; font-size: 18px; font-weight: normal; }
+  .item p { margin: 4px 0 0; font-family: system-ui, sans-serif; font-size: 14px; color: #78695a; }
+  .price { font-family: system-ui, sans-serif; font-weight: 600; white-space: nowrap; color: #7c2d12; }
+  footer { text-align: center; font-family: system-ui, sans-serif; font-size: 14px; color: #78695a; padding: 28px; border-top: 1px solid #e7e0d5; }
+</style>
+</head>
+<body>
+<header>
+  <h1>The Copper Spoon</h1>
+  <p>Seasonal kitchen · Open daily 12–10 PM</p>
+</header>
+<nav>
+  <a href="#starters">Starters</a><a href="#mains">Mains</a><a href="#desserts">Desserts</a><a href="#drinks">Drinks</a>
+</nav>
+<main>
+  <section id="starters">
+    <h2>Starters</h2>
+    <div class="item"><div><h3>Burrata & Heirloom Tomato</h3><p>Basil oil, grilled sourdough</p></div><span class="price">$14</span></div>
+    <div class="item"><div><h3>Roasted Beet Salad</h3><p>Goat cheese, candied walnuts, sherry vinaigrette</p></div><span class="price">$12</span></div>
+    <div class="item"><div><h3>Crispy Calamari</h3><p>Lemon aioli, pickled chili</p></div><span class="price">$15</span></div>
+  </section>
+  <section id="mains">
+    <h2>Mains</h2>
+    <div class="item"><div><h3>Pan-Seared Salmon</h3><p>Fennel, citrus beurre blanc</p></div><span class="price">$28</span></div>
+    <div class="item"><div><h3>Wild Mushroom Risotto</h3><p>Parmesan, truffle oil, chives</p></div><span class="price">$22</span></div>
+    <div class="item"><div><h3>Braised Short Rib</h3><p>Creamy polenta, red wine jus</p></div><span class="price">$32</span></div>
+  </section>
+  <section id="desserts">
+    <h2>Desserts</h2>
+    <div class="item"><div><h3>Dark Chocolate Tart</h3><p>Sea salt, crème fraîche</p></div><span class="price">$10</span></div>
+    <div class="item"><div><h3>Lemon Olive Oil Cake</h3><p>Mascarpone, berries</p></div><span class="price">$9</span></div>
+  </section>
+  <section id="drinks">
+    <h2>Drinks</h2>
+    <div class="item"><div><h3>House Lemonade</h3><p>Mint, ginger</p></div><span class="price">$5</span></div>
+    <div class="item"><div><h3>Espresso Martini</h3><p>Vodka, coffee liqueur</p></div><span class="price">$13</span></div>
+  </section>
+</main>
+<footer>Reservations: (555) 010-2046 · 12 Market Street</footer>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Unit Converter</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f1f5f9; font-family: system-ui, sans-serif; color: #0f172a; padding: 20px; }
+  .card { background: #fff; width: min(440px, 100%); padding: 24px; border-radius: 18px; box-shadow: 0 10px 30px rgba(15,23,42,.08); }
+  h1 { font-size: 20px; margin: 0 0 16px; }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+  .tabs button { border: 1px solid #cbd5e1; background: #fff; border-radius: 999px; padding: 6px 12px; cursor: pointer; font: inherit; font-size: 13px; }
+  .tabs button.on { background: #0f172a; color: #fff; border-color: #0f172a; }
+  label { display: block; font-size: 12px; color: #64748b; margin-top: 12px; }
+  .pair { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; }
+  input, select { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #cbd5e1; font: inherit; font-size: 16px; }
+  .swap { background: #e2e8f0; border: 0; border-radius: 10px; padding: 10px; cursor: pointer; font-size: 16px; }
+</style>
+</head>
+<body>
+<main class="card">
+  <h1>Unit converter</h1>
+  <div class="tabs" id="tabs"></div>
+  <label>From</label>
+  <div class="pair">
+    <input id="a" type="number" value="1" />
+    <button class="swap" id="swap" title="Swap units">⇄</button>
+    <select id="fromU"></select>
+  </div>
+  <label>To</label>
+  <div class="pair">
+    <input id="b" type="number" />
+    <span></span>
+    <select id="toU"></select>
+  </div>
+</main>
+<script>
+  // Factors convert to a base unit per category. Temperature is handled separately.
+  const CATS = {
+    Length:  { m: 1, km: 1000, cm: 0.01, mm: 0.001, mi: 1609.344, ft: 0.3048, in: 0.0254 },
+    Weight:  { kg: 1, g: 0.001, mg: 0.000001, lb: 0.45359237, oz: 0.0283495 },
+    Volume:  { l: 1, ml: 0.001, gal: 3.78541, cup: 0.236588 },
+  };
+  const TEMP = ["C", "F", "K"];
+  let cat = "Length";
+
+  const tabs = document.getElementById("tabs");
+  [...Object.keys(CATS), "Temperature"].forEach(c => {
+    const b = document.createElement("button");
+    b.textContent = c;
+    b.onclick = () => { cat = c; build(); };
+    tabs.appendChild(b);
+  });
+
+  function units() { return cat === "Temperature" ? TEMP : Object.keys(CATS[cat]); }
+  function fill(sel, list, v) { sel.innerHTML = list.map(u => `<option ${u === v ? "selected" : ""}>${u}</option>`).join(""); }
+
+  function build() {
+    [...tabs.children].forEach(b => b.classList.toggle("on", b.textContent === cat));
+    const list = units();
+    fill(fromU, list, list[0]);
+    fill(toU, list, list[1]);
+    convert();
+  }
+
+  function toBase(v, u) {
+    if (cat === "Temperature") return u === "C" ? v : u === "F" ? (v - 32) * 5 / 9 : v - 273.15;
+    return v * CATS[cat][u];
+  }
+  function fromBase(v, u) {
+    if (cat === "Temperature") return u === "C" ? v : u === "F" ? v * 9 / 5 + 32 : v + 273.15;
+    return v / CATS[cat][u];
+  }
+
+  function convert() {
+    const v = parseFloat(a.value);
+    b.value = isNaN(v) ? "" : +fromBase(toBase(v, fromU.value), toU.value).toPrecision(8);
+  }
+
+  const a = document.getElementById("a"), b = document.getElementById("b");
+  const fromU = document.getElementById("fromU"), toU = document.getElementById("toU");
+  a.oninput = convert;
+  fromU.onchange = toU.onchange = convert;
+  document.getElementById("swap").onclick = () => {
+    const f = fromU.value; fromU.value = toU.value; toU.value = f;
+    a.value = b.value; convert();
+  };
+  build();
+</script>
+</body>
+</html>

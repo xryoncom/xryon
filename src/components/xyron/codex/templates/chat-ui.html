@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI Chat</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; font-family: system-ui, sans-serif; background: #212121; color: #ececec; display: flex; flex-direction: column; }
+  header { padding: 14px 18px; border-bottom: 1px solid #333; font-weight: 600; }
+  #log { flex: 1; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+  .msg { max-width: 76%; padding: 10px 14px; border-radius: 18px; line-height: 1.5; white-space: pre-wrap; }
+  .user { align-self: flex-end; background: #2f2f2f; }
+  .bot { align-self: flex-start; background: transparent; padding-left: 0; }
+  form { display: flex; gap: 8px; padding: 14px; border-top: 1px solid #333; }
+  input { flex: 1; padding: 12px 16px; border-radius: 999px; border: 1px solid #444; background: #2f2f2f; color: inherit; font: inherit; outline: none; }
+  input:focus { border-color: #6b7280; }
+  button { padding: 0 18px; border-radius: 999px; border: 0; background: #ececec; color: #111; font-weight: 600; cursor: pointer; }
+  .typing { color: #9ca3af; font-style: italic; }
+</style>
+</head>
+<body>
+<header>Assistant</header>
+<div id="log"></div>
+<form id="form">
+  <input id="text" placeholder="Message the assistant…" autocomplete="off" />
+  <button>Send</button>
+</form>
+<script>
+  // Demo only: replies come from a small local list. Swap sendReply() for a real API call when you connect a model.
+  const log = document.getElementById("log");
+  const REPLIES = [
+    "Good question. Here's the short version: start with the simplest thing that works, then improve it.",
+    "Sure. Give me a bit more detail and I'll tailor the answer to what you need.",
+    "Here are three options:\n1. Keep it simple\n2. Automate the repeat work\n3. Ask someone who has done it before",
+  ];
+  let n = 0;
+  function add(text, who) {
+    const d = document.createElement("div");
+    d.className = `msg ${who}`;
+    d.textContent = text;
+    log.appendChild(d);
+    log.scrollTop = log.scrollHeight;
+    return d;
+  }
+  function sendReply() {
+    const typing = add("Thinking…", "bot typing");
+    setTimeout(() => { typing.remove(); add(REPLIES[n++ % REPLIES.length], "bot"); }, 700);
+  }
+  document.getElementById("form").addEventListener("submit", e => {
+    e.preventDefault();
+    const input = document.getElementById("text");
+    const text = input.value.trim();
+    if (!text) return;
+    add(text, "user");
+    input.value = "";
+    sendReply();
+  });
+  add("Hi! Ask me anything.", "bot");
+</script>
+</body>
+</html>
